@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}شركه عكا {% endblock %}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('track') }}"
+        ><span class="brand-mark">م</span
+        ><span>شركه عكا<small>لتلوين قطاعات الالموتال</small></span></a
+      >
+      {% if session.get('admin') %}<a
+        class="top-link"
+        href="{{ url_for('logout') }}"
+        >تسجيل الخروج</a
+      >{% endif %}
+    </header>
+    <main class="container">
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %} {% block content %}{% endblock %}
+    </main>
+    <footer>
+      للاستفسار أو الاستلام اتصل بنا{% if company_phone %}
+      <a href="tel:{{ company_phone }}">{{ company_phone }}</a>{% else %} — أضف
+      رقم الشركة من لوحة الإدارة{% endif %}
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}دخول الإدارة{% endblock %}{% block content %}
+<section class="login-card"><div class="eyebrow">لوحة الشركة</div><h1>دخول الإدارة</h1><p class="muted">أدخل رمز الإدارة لإدارة بيانات العملاء والقطاعات.</p>
+<form method="post" class="stack">{{ csrf_input() }}<label>رمز الإدارة<input name="pin" type="password" required autofocus placeholder="رمز الدخول"></label><button class="button primary">دخول لوحة الإدارة</button></form>
+<a class="quiet-link" href="{{ url_for('track') }}">الذهاب لصفحة متابعة العميل</a></section>{% endblock %}
